@@ -1,13 +1,18 @@
-import { StatusBar } from 'expo-status-bar';
+import { StatusBar } from 'react-native';
 import { View, StyleSheet } from 'react-native';
 import Timer from '../src/widgets/timer/ui/Timer';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Timer />
-      <StatusBar style="auto" />
-    </View>
+    <>
+      <StatusBar
+        barStyle="light-content" // белый текст и иконки
+        backgroundColor="#000"
+      />
+      <View style={styles.container}>
+        <Timer />
+      </View>
+    </>
   );
 }
 
@@ -18,5 +23,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 20,
     backgroundColor: '#121212',
+    // marginTop: 45,
   },
 });

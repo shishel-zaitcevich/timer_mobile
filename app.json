@@ -1,40 +1,67 @@
 {
   "expo": {
-    "name": "timer_mobile",
-    "slug": "timer_mobile",
+    "name": "Timer App",
+    "slug": "timer-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio",
+          "fetch"
+        ],
+        "NSMicrophoneUsageDescription": "Используется для озвучки уведомлений"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.shishel.timermobile",
       "permissions": [
-        "INTERNET",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "FOREGROUND_SERVICE",
         "WAKE_LOCK",
-        "FOREGROUND_SERVICE"
+        "SCHEDULE_EXACT_ALARM",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.WAKE_LOCK"
       ],
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "package": "com.shishel.timerapp"
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#ffffff",
+          "sounds": [
+            "./assets/beep.mp3"
+          ],
+          "androidMode": "default",
+          "androidCollapsedTitle": "⏱️ Таймер работает"
+        }
+      ],
+      [
+        "expo-background-fetch",
+        {
+          "android": {
+            "minimumInterval": 1
+          }
+        }
+      ]
+    ],
     "extra": {
       "eas": {
-        "projectId": "5987e897-ae74-4959-a57f-1de32981defc"
+        "projectId": "699c1605-4dad-43b6-9f1d-b55b7d4d4d33"
       }
     }
   }

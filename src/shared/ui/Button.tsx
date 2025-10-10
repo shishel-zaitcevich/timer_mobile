@@ -25,6 +25,7 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 8,
     margin: 5,
+    minWidth: 120,
   },
   text: {
     color: '#fff',
